@@ -1,10 +1,12 @@
 <?php
 header('Content-Type: application/json; charset=UTF-8');
-if (($_GET['k'] ?? '') !== '974dd09fe14ef638f881b2a3') { http_response_code(403); echo json_encode(['ok'=>false]); exit; }
+if (($_GET['k'] ?? '') !== 'a449c6a63b3ab8a36de67a9e') { http_response_code(403); echo json_encode(['ok'=>false]); exit; }
 $parent = dirname(__DIR__);
 $copied = [];
-if (file_exists(__DIR__ . '/hub.php')) {
-    copy(__DIR__ . '/hub.php', $parent . '/hub.php');
+foreach (['hub.php', 'privacy.php'] as $topFn) {
+    if (file_exists(__DIR__ . '/' . $topFn)) {
+        copy(__DIR__ . '/' . $topFn, $parent . '/' . $topFn);
+    }
 }
 foreach (scandir(__DIR__) as $entry) {
     if ($entry[0] === '.' || !is_dir(__DIR__ . '/' . $entry)) continue;
@@ -16,4 +18,4 @@ foreach (scandir(__DIR__) as $entry) {
     }
     $copied[] = $entry;
 }
-echo json_encode(['ok' => true, 'hub' => file_exists($parent . '/hub.php'), 'count' => count($copied)]);
+echo json_encode(['ok' => true, 'privacy_root' => file_exists($parent . '/privacy.php'), 'count' => count($copied)]);
